@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Career Explorer — Students</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link src="style.css" rel="stylesheet">
+
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg topbar shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Career Explorer</a>
+            <div class="d-flex align-items-center">
+                <small class="text-muted me-3">Student edition</small>
+                <button class="btn btn-outline-secondary btn-sm" id="resetBtn">Reset filters</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <div class="row g-3 align-items-center">
+            <div class="col-lg-8">
+                <div class="input-group">
+                    <span class="input-group-text">🔎</span>
+                    <input id="searchInput" type="search" class="form-control"
+                        placeholder="Search careers, skills, keywords... (e.g. data, design, biology)">
+                    <button class="btn btn-outline-secondary" id="searchClear">Clear</button>
+                </div>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <div class="btn-group" role="group" aria-label="view toggles">
+                    <button class="btn btn-sm btn-outline-primary" id="gridView">Grid</button>
+                    <button class="btn btn-sm btn-outline-primary" id="listView">List</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="mt-4">
+            <div class="card p-3">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <h6 class="mb-2">Filter by interest</h6>
+                        <div class="filters-scroll" id="interestFilters">
+                            <!-- checkboxes inserted by JS -->
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="mb-2">Filter by subject</h6>
+                        <div class="filters-scroll" id="subjectFilters">
+                            <!-- checkboxes inserted by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-4">
+            <div id="cardsRow" class="row g-4">
+                <!-- career cards injected here -->
+            </div>
+            <div class="text-center my-4 no-results" id="noResults">
+                <h5 class="text-muted">No careers match your filters.</h5>
+                <p class="small">Try clearing filters or broadening your search.</p>
+            </div>
+        </section>
+
+        <footer class="mt-5 text-center text-muted small">
+            Tips: Click any card for details. Use the tags to quickly filter by skill.
+        </footer>
+    </main>
+
+    <!-- Detail modal -->
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Career title</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body row gx-4">
+                    <div class="col-md-6">
+                        <img id="modalImage" src="" alt="" class="img-fluid rounded">
+                        <p class="mt-2"><strong>Primary subjects:</strong> <span id="modalSubjects"></span></p>
+                        <p><strong>Interests:</strong> <span id="modalInterests"></span></p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Overview</h6>
+                        <p id="modalDescription"></p>
+                        <h6>Key skills</h6>
+                        <p id="modalSkills"></p>
+                        <h6>Quote</h6>
+                        <blockquote class="blockquote">
+                            <p id="modalQuote"></p>
+                        </blockquote>
+                        <h6>Quick trivia</h6>
+                        <p class="small text-muted" id="modalTrivia"></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                    <a id="modalLearnMore" class="btn btn-primary" target="_blank" rel="noopener">Learn more</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
